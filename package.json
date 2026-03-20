@@ -1,0 +1,31 @@
+{
+  "name": "uploadingimage",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap/cds": "^9",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "cds-plugin-ui5": "^0.13.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-attactment": "cds watch --open webapp.attactment/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "cds": {
+  "requires": {
+    "db": {
+      "kind": "sqlite",
+      "credentials": {
+        "database": "sqlite.db"
+      }
+    }
+  }
+},
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ]
+}

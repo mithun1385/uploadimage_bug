@@ -1,0 +1,25 @@
+<mvc:View
+    controllerName="fileupload.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:upload="sap.m.upload">
+
+    <upload:UploadSet
+        id="uploadSet"
+        instantUpload="false"
+        uploadEnabled="true"
+        afterItemAdded="onAfterItemAdded"
+        items="{
+            path: '/Attachments'
+        }">
+
+        <upload:items>
+            <upload:UploadSetItem id="_IDGenUploadSetItem"
+                fileName="{fileName}"
+                mediaType="{mediaType}"
+                url="{= '/odata/v4/file-service/Attachments(' + ${ID} + ')/content' }" />
+        </upload:items>
+
+    </upload:UploadSet>
+
+</mvc:View>
